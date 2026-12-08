@@ -52,6 +52,39 @@ class Solution:
         return res
 
 
+'''最终输出不用中间数组
+# 猿辅导 如果不只是返回长度是要返回子序列要怎么办
+# 网易面试题目 字节商业化二面
+'''
+
+class Solution:
+    def lengthOfLIS(self, nums: list[int]) -> int:
+        n = len(nums)
+
+        dp = [1 for _ in range(n)]
+
+        for i in range(n):
+            for j in range(i):
+                if nums[i] > nums[j]:
+                    dp[i] = max(dp[i], dp[j] + 1)
+
+        '''
+            nums = [10, 9, 2, 5, 3, 7, 101, 18]
+            dp   = [1,  1, 1, 2, 2, 3,  4,  4]
+        '''
+
+
+        max_length = max(dp)
+        res = []
+        for j in range(n - 1, -1, -1):
+            if dp[j] == max_length:
+                res.append(nums[j])
+                max_length -= 1
+
+        return res[::-1]
+
+
+
 print(Solution().lengthOfLIS(nums = [1,2,8,6,4]))
 
 
